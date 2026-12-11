@@ -8,12 +8,12 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 class Cust {
-    int accNo;
+    String accNo;
     String name;
     String type;
     double bal;
 
-    Cust(int accNo, String name, String type, double bal) {
+    Cust(String accNo, String name, String type, double bal) {
         this.accNo = accNo;
         this.name = name;
         this.type = type;
@@ -57,7 +57,7 @@ class Csv {
             br.readLine();
             while ((line = br.readLine()) != null) {
                 String[] data = line.split(",");
-                int accNo = Integer.parseInt(data[0]);
+                String accNo = data[0];
                 String name = data[1];
                 String type = data[2];
                 double bal = Double.parseDouble(data[3]);
@@ -92,10 +92,9 @@ public class Bank {
     void add() throws IOException {
         csv.load();
         System.out.print("Enter account number: ");
-        int accNo = sc.nextInt();
-        sc.nextLine();
+        String accNo = sc.nextLine();
         for (Cust c : csv.custs) {
-            if (c.accNo == accNo) {
+            if (c.accNo.equals(accNo)) {
                 System.out.println("Account number already exists!\nTry again.");
                 return;
             }
@@ -111,10 +110,10 @@ public class Bank {
         System.out.println("Account added successfully!");
     }
 
-    void search(int accNo) throws IOException {
+    void search(String accNo) throws IOException {
         csv.load();
         for (Cust c : csv.custs) {
-            if (c.accNo == accNo) {
+            if (c.accNo.equals(accNo)) {
                 c.display();
                 return;
             }
@@ -122,10 +121,10 @@ public class Bank {
         System.out.println("Account not found.");
     }
 
-    void delete(int accNo) throws IOException {
+    void delete(String accNo) throws IOException {
         csv.load();
         for (int i = 0; i < csv.custs.size(); i++) {
-            if (csv.custs.get(i).accNo == accNo) {
+            if (csv.custs.get(i).accNo.equals(accNo)) {
                 if (csv.custs.get(i).bal < 0) {
                     System.out.println("Cannot delete account with negative balance.");
                     return;
@@ -145,7 +144,7 @@ public class Bank {
 
     void updateBal() {
         System.out.print("Enter account number to update balance: ");
-        int accNo = sc.nextInt();
+        String accNo = sc.nextLine();
         System.out.println("1. Deposit\n2. Withdraw");
         System.out.print("Choose an option: ");
         int choice = sc.nextInt();
@@ -153,7 +152,7 @@ public class Bank {
         double amount = sc.nextDouble();
 
         for (Cust c : csv.custs) {
-            if (c.accNo == accNo) {
+            if (c.accNo.equals(accNo)) {
                 if (choice == 1) {
                     c.bal += amount;
                     System.out.println("Amount deposited successfully!");
@@ -240,7 +239,7 @@ public class Bank {
                         break;
                     case 3:
                         System.out.print("Enter account number to search: ");
-                        int accNo = bank.sc.nextInt();
+                        String accNo = bank.sc.nextLine();
                         bank.search(accNo);
                         break;
                     case 4:
@@ -248,7 +247,7 @@ public class Bank {
                         break;
                     case 5:
                         System.out.print("Enter account number to delete: ");
-                        int deleteAccNo = bank.sc.nextInt();
+                        String deleteAccNo = bank.sc.nextLine();
                         bank.delete(deleteAccNo);
                         break;
                     case 6:
